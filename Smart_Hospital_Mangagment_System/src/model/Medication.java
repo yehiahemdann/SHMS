@@ -9,5 +9,48 @@ package model;
  * @author YEHIA
  */
 public class Medication {
-    
+
+    private String id;
+    private String name;
+    private int quantityInStock;
+    private int reorderThreshold;
+
+    public Medication(String id, String name, int quantityInStock, int reorderThreshold) {
+        this.id = id;
+        this.name = name;
+        this.quantityInStock = quantityInStock;
+        this.reorderThreshold = reorderThreshold;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getQuantityInStock() {
+        return quantityInStock;
+    }
+
+    public int getReorderThreshold() {
+        return reorderThreshold;
+    }
+
+    public boolean isLowStock() {
+        return quantityInStock <= reorderThreshold;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setQuantityInStock(int quantityInStock) {
+        this.quantityInStock = quantityInStock;
+    }
+
+    public void setReorderThreshold(int reorderThreshold) {
+        this.reorderThreshold = reorderThreshold;
+    }
 }

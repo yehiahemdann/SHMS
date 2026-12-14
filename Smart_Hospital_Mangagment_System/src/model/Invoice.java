@@ -4,10 +4,72 @@
  */
 package model;
 
+import java.time.LocalDate;
+
 /**
  *
  * @author YEHIA
  */
 public class Invoice {
-    
+
+    private String id;
+    private String patientId;
+    private String appointmentId;
+    private double totalAmount;
+    private double amountPaid;
+    private LocalDate issueDate;
+    private InvoiceStatus status;
+
+    public Invoice(String id, String patientId, String appointmentId,
+            double totalAmount, double amountPaid,
+            LocalDate issueDate, InvoiceStatus status) {
+        this.id = id;
+        this.patientId = patientId;
+        this.appointmentId = appointmentId;
+        this.totalAmount = totalAmount;
+        this.amountPaid = amountPaid;
+        this.issueDate = issueDate;
+        this.status = status;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public String getPatientId() {
+        return patientId;
+    }
+
+    public String getAppointmentId() {
+        return appointmentId;
+    }
+
+    public double getTotalAmount() {
+        return totalAmount;
+    }
+
+    public double getAmountPaid() {
+        return amountPaid;
+    }
+
+    public LocalDate getIssueDate() {
+        return issueDate;
+    }
+
+    public InvoiceStatus getStatus() {
+        return status;
+    }
+
+    public double getRemainingBalance() {
+        return totalAmount - amountPaid;
+    }
+
+    public void setAmountPaid(double amountPaid) {
+        this.amountPaid = amountPaid;
+    }
+
+    public void setStatus(InvoiceStatus status) {
+        this.status = status;
+    }
+
 }
