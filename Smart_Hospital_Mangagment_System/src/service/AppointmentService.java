@@ -3,6 +3,8 @@ package service;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
+import java.util.List;
+import java.time.LocalDate;
 
 import model.Appointment;
 import model.AppointmentStatus;
@@ -240,5 +242,30 @@ public class AppointmentService {
             default:
                 return false;
         }
+    }
+
+    /**
+     * Free start times for a doctor on a date, one per appointment slot.
+     * Used by the booking screen to show only times that can be booked.
+     * appointmentToIgnore lets a rescheduled appointment keep its own slot.
+     */
+    public List<LocalTime> getAvailableSlots(String doctorId, LocalDate date,
+                                            String appointmentToIgnore) {
+        List<LocalTime> slots = new ArrayList<>();
+        Doctor doctor = findDoctor(doctorId);
+        if (doctor == null || !doctor.isActive() || date == null
+                || doctor.getAppointmentDurationMinutes() <= 0) {
+            return slots;
+        }
+        LocalTime time = doctor.getWorkStart();
+        int duration = doctor.getAppointmentDurationMinutes();
+        while (!time.plusMinutes(duration).isAfter(doctor.getWorkEnd())
+                && time.plusMinutes(duration).isAfter(time)) {
+            if (isDoctorAvailable(doctor, date.atTime(time), appointmentToIgnore)) {
+                slots.add(time);
+            }
+            time = time.plusMinutes(duration);
+        }
+        return slots;
     }
 }

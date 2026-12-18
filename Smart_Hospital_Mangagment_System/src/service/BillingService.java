@@ -82,4 +82,18 @@ public class BillingService {
             if (appointment.getId().equalsIgnoreCase(id.trim())) return appointment;
         return null;
     }
+
+    /**
+     * Invoice total = (consultation fee + extra services + medication charges)
+     * minus a percentage discount. Used before createInvoice.
+     */
+    public double calculateTotal(double consultationFee, double extraCharges,
+                                 double medicationCharges, double discountPercent) {
+        if (consultationFee < 0 || extraCharges < 0 || medicationCharges < 0)
+            throw new IllegalArgumentException("Charges cannot be negative.");
+        if (discountPercent < 0 || discountPercent > 100)
+            throw new IllegalArgumentException("Discount must be between 0 and 100 percent.");
+        double subtotal = consultationFee + extraCharges + medicationCharges;
+        return Math.round(subtotal * (100 - discountPercent)) / 100.0;
+    }
 }

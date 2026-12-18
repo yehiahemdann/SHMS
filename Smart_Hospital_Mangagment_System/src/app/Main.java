@@ -4,10 +4,21 @@
  */
 package app;
 
+import gui.LoginFrame;
+import gui.support.Theme;
+
 /**
+ * Starts the Smart Hospital Management System.
  *
  * @author YEHIA
  */
 public class Main {
-    
+
+    public static void main(String[] args) {
+        DataSeeder.seedIfEmpty();
+        java.awt.EventQueue.invokeLater(() -> {
+            Theme.install();
+            new LoginFrame().setVisible(true);
+        });
+    }
 }

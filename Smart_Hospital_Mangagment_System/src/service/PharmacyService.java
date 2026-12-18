@@ -1,6 +1,8 @@
 package service;
 
 import java.util.ArrayList;
+import model.Consultation;
+import java.util.List;
 
 import model.Medication;
 import model.Prescription;
@@ -93,5 +95,35 @@ public class PharmacyService {
         for (Prescription prescription : prescriptions)
             if (prescription.getId().equalsIgnoreCase(id.trim())) return prescription;
         return null;
+    }
+
+    /**
+     * Creates a prescription for a recorded consultation with at least one item.
+     * Each item must name a known medication and have a dosage, frequency and duration.
+     */
+    public Prescription createPrescription(String consultationId,
+                                           List<PrescriptionItem> items) {
+        if (items == null || items.isEmpty())
+            throw new IllegalArgumentException("Add at least one medication to the prescription.");
+        boolean consultationExists = false;
+        for (Consultation consultation : FileHandler.loadConsultations())
+            if (consultation.getId().equalsIgnoreCase(consultationId)) consultationExists = true;
+        if (!consultationExists)
+            throw new IllegalArgumentException("Consultation was not found.");
+        for (PrescriptionItem item : items) {
+            if (findMedicationById(item.getMedicationId()) == null)
+                throw new IllegalArgumentException("Medication was not found.");
+            if (item.getDosage() == null || item.getDosage().trim().isEmpty()
+                    || item.getFrequency() == null || item.getFrequency().trim().isEmpty())
+                throw new IllegalArgumentException("Dosage and frequency are required.");
+            if (item.getDurationDays() <= 0)
+                throw new IllegalArgumentException("Duration must be at least one day.");
+        }
+        Prescription prescription = new Prescription(
+                IdGenerator.generateId("PRE"), consultationId);
+        for (PrescriptionItem item : items) prescription.addItem(item);
+        prescriptions.add(prescription);
+        FileHandler.savePrescriptions(prescriptions);
+        return prescription;
     }
 }
