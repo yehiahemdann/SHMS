@@ -4,13 +4,17 @@
  */
 package model;
 
+import java.io.Serializable;
+
 import java.time.LocalDate;
 
 /**
  *
  * @author YEHIA
  */
-public class Invoice {
+public class Invoice implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private String id;
     private String patientId;

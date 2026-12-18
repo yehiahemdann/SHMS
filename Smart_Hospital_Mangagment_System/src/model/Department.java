@@ -4,11 +4,15 @@
  */
 package model;
 
+import java.io.Serializable;
+
 /**
  *
  * @author YEHIA
  */
-public class Department {
+public class Department implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private String id;
     private String name;

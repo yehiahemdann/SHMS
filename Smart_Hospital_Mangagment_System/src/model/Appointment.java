@@ -3,6 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package model;
+
+import java.io.Serializable;
 import java.time.LocalDateTime;
 
 
@@ -10,7 +12,9 @@ import java.time.LocalDateTime;
  *
  * @author YEHIA
  */
-public class Appointment {
+public class Appointment implements Serializable {
+
+    private static final long serialVersionUID = 1L;
     
      private String id;
     private String patientId;

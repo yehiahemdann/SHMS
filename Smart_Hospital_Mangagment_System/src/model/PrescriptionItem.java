@@ -1,28 +1,26 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package model;
 
-/**
- *
- * @author YEHIA
- */
-public class PrescriptionItem {
+import java.io.Serializable;
+
+public class PrescriptionItem implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private String medicationId;
     private String dosage;
     private String frequency;
     private int durationDays;
     private String instructions;
+    private int quantityDispensed;
 
     public PrescriptionItem(String medicationId, String dosage, String frequency,
-            int durationDays, String instructions) {
+                            int durationDays, String instructions) {
         this.medicationId = medicationId;
         this.dosage = dosage;
         this.frequency = frequency;
         this.durationDays = durationDays;
         this.instructions = instructions;
+        this.quantityDispensed = 0;
     }
 
     public String getMedicationId() {
@@ -45,4 +43,16 @@ public class PrescriptionItem {
         return instructions;
     }
 
+    public int getQuantityDispensed() {
+        return quantityDispensed;
+    }
+
+    public void addQuantityDispensed(int quantity) {
+        if (quantity <= 0) {
+            throw new IllegalArgumentException(
+                    "Dispensed quantity must be greater than zero.");
+        }
+
+        quantityDispensed += quantity;
+    }
 }
